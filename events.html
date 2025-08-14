@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Our Events | Sabaragamuwa Chamber of Commerce and Industry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+  .page-hero {
+  position: relative;
+  background: url("assets/hero-bg.jpg") center/cover no-repeat;
+  padding: 80px 0;
+  text-align: center;
+  border-bottom: 2px solid rgba(255, 199, 44, 0.2);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 16, 32, 0.7); /* dark overlay for readability */
+}
+
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero h1 {
+  font-family: Poppins, Inter, sans-serif;
+  font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem);
+  margin-bottom: 10px;
+  color: var(--gold);
+}
+
+.page-hero p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+</style>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <!-- Replace with your logo.png in /assets if available -->
+      <img src="assets/logo-placeholder.png" alt="SCCI Logo" width="140" height="40"/>
+    </a>
+
+    <nav class="nav" aria-label="Main Navigation">
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="events.html">Our Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="directory.html">Directory</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Our Events</h1>
+    <p>Conferences, workshops, and networking mixers throughout the year.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid cards-3">
+    <article class="card">
+      <h3>Business Forum 2025</h3>
+      <p>Leaders and innovators discuss the province's growth agenda.</p>
+      <a class="link" href="#">Register →</a>
+    </article>
+    <article class="card">
+      <h3>Entrepreneur Workshop</h3>
+      <p>Hands‑on training to strengthen your business foundation.</p>
+      <a class="link" href="#">Register →</a>
+    </article>
+    <article class="card">
+      <h3>Export Readiness Clinic</h3>
+      <p>Expert guidance for first‑time exporters and SMEs.</p>
+      <a class="link" href="#">Register →</a>
+    </article>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <!-- Brand & About -->
+    <div class="footer__brand">
+      <img src="assets/logo-placeholder.png" alt="SCCI Logo" width="140" height="40"/>
+      <p>Driving growth across Sabaragamuwa Province.  
+      We empower businesses through advocacy, trade facilitation & innovation.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer__links-group">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer__contact">
+      <h4>Contact</h4>
+      <p>📞 +94 45 222 2600</p>
+      <p>✉ info@scci.lk</p>
+      <div class="footer__socials">
+        <a aria-label="Website" href="#">🌐</a>
+        <a aria-label="Facebook" href="#">📘</a>
+        <a aria-label="X" href="#">🐦</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+<div class="container footer__bottom">
+    <p>© 2025 Sabaragamuwa Chamber of Commerce and Industry. All Rights Reserved.</p>
+    <div class="footer__policies">
+      <a href="privacy.html" class="footer__policy">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

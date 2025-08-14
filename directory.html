@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Business Directory | Sabaragamuwa Chamber of Commerce and Industry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+  .page-hero {
+  position: relative;
+  background: url("assets/hero-bg.jpg") center/cover no-repeat;
+  padding: 80px 0;
+  text-align: center;
+  border-bottom: 2px solid rgba(255, 199, 44, 0.2);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 16, 32, 0.7); /* dark overlay for readability */
+}
+
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero h1 {
+  font-family: Poppins, Inter, sans-serif;
+  font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem);
+  margin-bottom: 10px;
+  color: var(--gold);
+}
+
+.page-hero p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+    /* Directory Specific Styles */
+.directory-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-box i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 16px 12px 40px;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+.filter-group {
+  display: flex;
+  gap: 12px;
+}
+
+.filter-group select {
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+.directory-view-options {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.view-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-btn.active, .view-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.directory-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.06);
+  transition: transform 0.3s ease;
+}
+
+.directory-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.card-logo {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.card-logo img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.card-body h3 {
+  margin: 0 0 8px;
+  font-family: Poppins, sans-serif;
+}
+
+.card-body p {
+  margin: 6px 0;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-actions {
+  margin-top: 16px;
+}
+
+.btn-contact {
+  width: 100%;
+  padding: 10px;
+  background: rgba(212,160,23,.1);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-contact:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.05);
+  color: var(--text);
+  margin: 0 4px;
+  transition: all 0.3s ease;
+}
+
+.btn-icon:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.directory-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.directory-pagination button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.directory-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.directory-pagination button:not(:disabled):hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.directory-pagination .page-numbers button {
+  font-weight: 600;
+}
+
+.directory-pagination .page-numbers button.active {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* Member Spotlight Cards */
+.member-card {
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+}
+
+.member-logo {
+  height: 100px;
+  margin: 0 auto 16px;
+}
+
+.member-logo img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.member-sector {
+  color: var(--gold);
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.member-desc {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.member-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .directory-controls {
+    flex-direction: column;
+  }
+  
+  .filter-group {
+    width: 100%;
+  }
+  
+  .filter-group select {
+    width: 100%;
+  }
+  
+  .directory-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .directory-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .table-wrap {
+    overflow-x: auto;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <img src="assets/logo-placeholder.png" alt="SCCI Logo" width="140" height="40"/>
+    </a>
+
+    <nav class="nav" aria-label="Main Navigation">
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="events.html">Our Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="directory.html" class="is-active" aria-current="page">Directory</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Business Directory</h1>
+    <p>Discover and connect with our member companies across Sabaragamuwa Province</p>
+  </div>
+</section>
+
+<!-- Directory Section -->
+<section class="section">
+  <div class="container">
+    <div class="directory-controls">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="directorySearch" placeholder="Search companies..." aria-label="Search directory">
+      </div>
+      <div class="filter-group">
+        <select id="sectorFilter" aria-label="Filter by sector">
+          <option value="">All Sectors</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Tea">Tea</option>
+          <option value="Gems & Jewelry">Gems & Jewelry</option>
+          <option value="Manufacturing">Manufacturing</option>
+          <option value="Tourism">Tourism</option>
+          <option value="Services">Services</option>
+        </select>
+        <select id="locationFilter" aria-label="Filter by location">
+          <option value="">All Locations</option>
+          <option value="Ratnapura">Ratnapura</option>
+          <option value="Kegalle">Kegalle</option>
+          <option value="Balangoda">Balangoda</option>
+          <option value="Embilipitiya">Embilipitiya</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="directory-view-options">
+      <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i> Grid</button>
+      <button class="view-btn" data-view="list"><i class="fas fa-list"></i> List</button>
+    </div>
+
+    <div class="directory-results">
+  <div class="grid-view" id="gridView">
+    <div class="directory-grid">
+      <!-- Cards will be inserted here by JavaScript -->
+    </div>
+  </div>
+  <div class="list-view hidden" id="listView">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th data-sort="name">Company <i class="fas fa-sort"></i></th>
+            <th data-sort="sector">Sector <i class="fas fa-sort"></i></th>
+            <th data-sort="location">Location <i class="fas fa-sort"></i></th>
+            <th>Contact</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="directoryTableBody">
+          <!-- Table rows will be inserted here by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+    <div class="directory-pagination">
+      <button id="prevPage" disabled><i class="fas fa-chevron-left"></i></button>
+      <div class="page-numbers" id="pageNumbers"></div>
+      <button id="nextPage"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- Member Spotlight Section -->
+<section class="section alt">
+  <div class="container">
+    <div class="section__head">
+      <h2>Featured Members</h2>
+      <p>Highlighting exceptional businesses in our network</p>
+    </div>
+    <div class="grid cards-3" id="featuredMembers">
+      <!-- Featured members will be inserted here by JavaScript -->
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <!-- Brand & About -->
+    <div class="footer__brand">
+      <img src="assets/logo-placeholder.png" alt="SCCI Logo" width="140" height="40"/>
+      <p>Driving growth across Sabaragamuwa Province.  
+      We empower businesses through advocacy, trade facilitation & innovation.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer__links-group">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer__contact">
+      <h4>Contact</h4>
+      <p>📞 +94 45 222 2600</p>
+      <p>✉ info@scci.lk</p>
+      <div class="footer__socials">
+        <a aria-label="Website" href="#"><i class="fas fa-globe"></i></a>
+        <a aria-label="Facebook" href="#"><i class="fab fa-facebook-f"></i></a>
+        <a aria-label="X" href="#"><i class="fab fa-twitter"></i></a>
+        <a aria-label="LinkedIn" href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="container footer__bottom">
+    <p>© 2025 Sabaragamuwa Chamber of Commerce and Industry. All Rights Reserved.</p>
+    <div class="footer__policies">
+      <a href="privacy.html" class="footer__policy">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Business Directory Data
+  const memberCompanies = [
+    {
+      id: 1,
+      name: "ABC Exports",
+      sector: "Tea",
+      location: "Ratnapura",
+      contact: "+94 11 555 1234",
+      email: "info@abcexports.lk",
+      website: "https://abcexports.lk",
+      logo: "assets/company-logos/abc-exports.png",
+      featured: true,
+      description: "Premium tea exporters with 25+ years experience in international markets."
+    },
+    {
+      id: 2,
+      name: "GemWorks Ltd",
+      sector: "Gems & Jewelry",
+      location: "Ratnapura",
+      contact: "+94 11 555 2234",
+      email: "sales@gemworks.lk",
+      website: "https://gemworks.lk",
+      logo: "assets/company-logos/gemworks.png",
+      featured: true,
+      description: "Specialists in Ratnapura sapphires and custom jewelry design."
+    },
+    {
+      id: 3,
+      name: "Silva Agro",
+      sector: "Agriculture",
+      location: "Kegalle",
+      contact: "+94 11 555 3234",
+      email: "contact@silvaagro.com",
+      website: "https://silvaagro.com",
+      logo: "assets/company-logos/silva-agro.png",
+      featured: true,
+      description: "Leading supplier of organic fruits and vegetables in the region."
+    },
+    {
+      id: 4,
+      name: "Sabara Textiles",
+      sector: "Manufacturing",
+      location: "Kegalle",
+      contact: "+94 11 555 4234",
+      email: "info@sabratex.com",
+      website: "https://sabratex.com",
+      logo: "assets/company-logos/sabara-textiles.png",
+      featured: false,
+      description: "Textile manufacturers specializing in sustainable fabrics."
+    },
+    {
+      id: 5,
+      name: "Ceylon Spice Co.",
+      sector: "Agriculture",
+      location: "Balangoda",
+      contact: "+94 11 555 5234",
+      email: "sales@ceylonspice.lk",
+      website: "https://ceylonspice.lk",
+      logo: "assets/company-logos/ceylon-spice.png",
+      featured: false,
+      description: "Exporters of premium Ceylon cinnamon and spices since 1985."
+    },
+    {
+      id: 6,
+      name: "Rainforest Resorts",
+      sector: "Tourism",
+      location: "Ratnapura",
+      contact: "+94 11 555 6234",
+      email: "bookings@rainforestresorts.lk",
+      website: "https://rainforestresorts.lk",
+      logo: "assets/company-logos/rainforest-resorts.png",
+      featured: false,
+      description: "Eco-friendly luxury resorts in Sabaragamuwa's rainforests."
+    },
+    {
+      id: 7,
+      name: "Lanka Rubber",
+      sector: "Manufacturing",
+      location: "Embilipitiya",
+      contact: "+94 11 555 7234",
+      email: "exports@lankarubber.com",
+      website: "https://lankarubber.com",
+      logo: "assets/company-logos/lanka-rubber.png",
+      featured: false,
+      description: "Manufacturers of high-quality rubber products for global markets."
+    },
+    {
+      id: 8,
+      name: "Tea Valley Plantations",
+      sector: "Tea",
+      location: "Balangoda",
+      contact: "+94 11 555 8234",
+      email: "info@teavaley.com",
+      website: "https://teavaley.com",
+      logo: "assets/company-logos/tea-valley.png",
+      featured: false,
+      description: "Organic tea growers with sustainable farming practices."
+    },
+    {
+      id: 9,
+      name: "Ratna Gem Labs",
+      sector: "Gems & Jewelry",
+      location: "Ratnapura",
+      contact: "+94 11 555 9234",
+      email: "certification@ratnagem.com",
+      website: "https://ratnagem.com",
+      logo: "assets/company-logos/ratna-gem.png",
+      featured: false,
+      description: "Gemological laboratory providing certification services."
+    },
+    {
+      id: 10,
+      name: "Sabara IT Solutions",
+      sector: "Services",
+      location: "Kegalle",
+      contact: "+94 11 555 1334",
+      email: "hello@sabarait.com",
+      website: "https://sabarait.com",
+      logo: "assets/company-logos/sabara-it.png",
+      featured: false,
+      description: "Digital transformation specialists for regional businesses."
+    }
+  ];
+
+  // DOM Elements
+  const gridView = document.getElementById('gridView');
+  const listView = document.getElementById('listView');
+  const directoryGrid = document.querySelector('.directory-grid');
+  const directoryTableBody = document.getElementById('directoryTableBody');
+  const featuredMembers = document.getElementById('featuredMembers');
+  const searchInput = document.getElementById('directorySearch');
+  const sectorFilter = document.getElementById('sectorFilter');
+  const locationFilter = document.getElementById('locationFilter');
+  const viewButtons = document.querySelectorAll('.view-btn');
+  const prevPageBtn = document.getElementById('prevPage');
+  const nextPageBtn = document.getElementById('nextPage');
+  const pageNumbers = document.getElementById('pageNumbers');
+
+  // Pagination variables
+  let currentPage = 1;
+  const itemsPerPage = 6;
+  let filteredCompanies = [...memberCompanies];
+
+  // Initialize directory
+ function initDirectory() {
+  renderFeaturedMembers();
+  renderDirectory();
+  setupEventListeners();
+  
+  // Set grid view as active by default
+  document.querySelector('.view-btn[data-view="grid"]').classList.add('active');
+  gridView.classList.remove('hidden');
+  listView.classList.add('hidden');
+}
+
+  // Render featured members
+  function renderFeaturedMembers() {
+    const featured = memberCompanies.filter(company => company.featured);
+    featuredMembers.innerHTML = featured.map(company => `
+      <article class="card member-card">
+        <div class="member-logo">
+          <img src="${company.logo}" alt="${company.name} logo" onerror="this.src='assets/company-logos/default.png'">
+        </div>
+        <h3>${company.name}</h3>
+        <p class="member-sector">${company.sector} • ${company.location}</p>
+        <p class="member-desc">${company.description}</p>
+        <div class="member-actions">
+          <a href="tel:${company.contact}" class="btn-icon" aria-label="Call ${company.name}">
+            <i class="fas fa-phone"></i>
+          </a>
+          <a href="mailto:${company.email}" class="btn-icon" aria-label="Email ${company.name}">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <a href="${company.website}" target="_blank" class="btn-icon" aria-label="Visit ${company.name} website">
+            <i class="fas fa-globe"></i>
+          </a>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  // Render directory based on current view
+  function renderDirectory() {
+    // Filter companies based on search and filters
+    filterCompanies();
+    
+    // Calculate pagination
+    const totalPages = Math.ceil(filteredCompanies.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const paginatedItems = filteredCompanies.slice(startIndex, startIndex + itemsPerPage);
+    
+    // Render grid view
+    directoryGrid.innerHTML = paginatedItems.map(company => `
+      <div class="directory-card" data-id="${company.id}">
+        <div class="card-logo">
+          <img src="${company.logo}" alt="${company.name} logo" onerror="this.src='assets/company-logos/default.png'">
+        </div>
+        <div class="card-body">
+          <h3>${company.name}</h3>
+          <p><i class="fas fa-industry"></i> ${company.sector}</p>
+          <p><i class="fas fa-map-marker-alt"></i> ${company.location}</p>
+          <p><i class="fas fa-phone"></i> ${company.contact}</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn-contact" data-id="${company.id}">
+            <i class="fas fa-id-card"></i> View Details
+          </button>
+        </div>
+      </div>
+    `).join('');
+    
+    // Render list view
+    directoryTableBody.innerHTML = paginatedItems.map(company => `
+      <tr data-id="${company.id}">
+        <td>${company.name}</td>
+        <td>${company.sector}</td>
+        <td>${company.location}</td>
+        <td>${company.contact}</td>
+        <td>
+          <button class="btn-icon" aria-label="View ${company.name} details">
+            <i class="fas fa-eye"></i>
+          </button>
+          <a href="tel:${company.contact}" class="btn-icon" aria-label="Call ${company.name}">
+            <i class="fas fa-phone"></i>
+          </a>
+          <a href="mailto:${company.email}" class="btn-icon" aria-label="Email ${company.name}">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </td>
+      </tr>
+    `).join('');
+    
+    // Render pagination
+    renderPagination(totalPages);
+  }
+
+  // Filter companies based on search and filters
+  function filterCompanies() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const sectorValue = sectorFilter.value;
+    const locationValue = locationFilter.value;
+    
+    filteredCompanies = memberCompanies.filter(company => {
+      const matchesSearch = company.name.toLowerCase().includes(searchTerm) || 
+                          company.sector.toLowerCase().includes(searchTerm) || 
+                          company.location.toLowerCase().includes(searchTerm);
+      const matchesSector = sectorValue ? company.sector === sectorValue : true;
+      const matchesLocation = locationValue ? company.location === locationValue : true;
+      
+      return matchesSearch && matchesSector && matchesLocation;
+    });
+    
+    currentPage = 1; // Reset to first page when filters change
+  }
+
+  // Render pagination controls
+  function renderPagination(totalPages) {
+    pageNumbers.innerHTML = '';
+    
+    // Previous button state
+    prevPageBtn.disabled = currentPage === 1;
+    
+    // Page numbers
+    for (let i = 1; i <= totalPages; i++) {
+      const pageBtn = document.createElement('button');
+      pageBtn.textContent = i;
+      pageBtn.className = currentPage === i ? 'active' : '';
+      pageBtn.addEventListener('click', () => {
+        currentPage = i;
+        renderDirectory();
+      });
+      pageNumbers.appendChild(pageBtn);
+    }
+    
+    // Next button state
+    nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
+  }
+
+  // Setup event listeners
+  function setupEventListeners() {
+    // Search and filter events
+    searchInput.addEventListener('input', renderDirectory);
+    sectorFilter.addEventListener('change', renderDirectory);
+    locationFilter.addEventListener('change', renderDirectory);
+    
+    // View toggle
+   viewButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      viewButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      
+      if (button.dataset.view === 'grid') {
+        gridView.classList.remove('hidden');
+        listView.classList.add('hidden');
+      } else {
+        gridView.classList.add('hidden');
+        listView.classList.remove('hidden');
+      }
+    });
+  });
+    
+    // Pagination
+    prevPageBtn.addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderDirectory();
+      }
+    });
+    
+    nextPageBtn.addEventListener('click', () => {
+      const totalPages = Math.ceil(filteredCompanies.length / itemsPerPage);
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderDirectory();
+      }
+    });
+    
+    // Company detail buttons (would link to detail pages in a real implementation)
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-contact') || e.target.closest('.btn-icon.fa-eye')) {
+        const companyId = e.target.closest('[data-id]').getAttribute('data-id');
+        const company = memberCompanies.find(c => c.id == companyId);
+        alert(`Viewing details for: ${company.name}\n\nSector: ${company.sector}\nLocation: ${company.location}\nContact: ${company.contact}\nEmail: ${company.email}\nWebsite: ${company.website}`);
+      }
+    });
+  }
+
+  // Initialize the directory when DOM is loaded
+  document.addEventListener('DOMContentLoaded', initDirectory);
+</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Gallery | Sabaragamuwa Chamber of Commerce and Industry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+  .page-hero {
+  position: relative;
+  background: url("assets/hero-bg.jpg") center/cover no-repeat;
+  padding: 80px 0;
+  text-align: center;
+  border-bottom: 2px solid rgba(255, 199, 44, 0.2);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 16, 32, 0.7); /* dark overlay for readability */
+}
+
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero h1 {
+  font-family: Poppins, Inter, sans-serif;
+  font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem);
+  margin-bottom: 10px;
+  color: var(--gold);
+}
+
+.page-hero p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+</style>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <img src="assets/logo-placeholder.png" alt="SCCI Logo" width="140" height="40"/>
+    </a>
+
+    <nav class="nav" aria-label="Main Navigation">
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="events.html">Our Events</a></li>
+        <li><a href="gallery.html" class="is-active" aria-current="page">Gallery</a></li>
+        <li><a href="directory.html">Directory</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Our Gallery</h1>
+    <p>Explore moments from our events, programs, and business activities across Sabaragamuwa Province.</p>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="section">
+  <div class="container">
+    <div class="gallery-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="events">Events</button>
+      <button class="filter-btn" data-filter="workshops">Workshops</button>
+      <button class="filter-btn" data-filter="meetings">Meetings</button>
+      <button class="filter-btn" data-filter="awards">Awards</button>
+    </div>
+    
+    <div class="gallery-grid" id="lightgallery">
+      <!-- Event Images -->
+      <a href="assets/gallery-1.jpg" class="gallery-item" data-src="assets/gallery-1.jpg" data-sub-html="<h4>Annual Business Forum 2024</h4><p>Keynote address by the Minister of Industry</p>" data-category="events">
+        <img src="assets/gallery-1.jpg" alt="Annual Business Forum 2024">
+        <div class="gallery-overlay">
+          <h3>Annual Business Forum</h3>
+          <p>2024 Conference</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-2.jpg" class="gallery-item" data-src="assets/gallery-2.jpg" data-sub-html="<h4>Export Development Workshop</h4><p>Participants learning about international trade</p>" data-category="workshops">
+        <img src="assets/gallery-2.jpg" alt="Export Development Workshop">
+        <div class="gallery-overlay">
+          <h3>Export Workshop</h3>
+          <p>International Trade</p>
+        </div>
+      </a>
+      
+      <!-- Add more images with proper metadata -->
+      <a href="assets/gallery-3.jpg" class="gallery-item" data-src="assets/gallery-3.jpg" data-sub-html="<h4>Business Awards Night</h4><p>Recognizing outstanding local businesses</p>" data-category="awards">
+        <img src="assets/gallery-3.jpg" alt="Business Awards Night">
+        <div class="gallery-overlay">
+          <h3>Awards Night</h3>
+          <p>2024 Ceremony</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-4.jpg" class="gallery-item" data-src="assets/gallery-4.jpg" data-sub-html="<h4>Stakeholder Meeting</h4><p>Discussion with government officials</p>" data-category="meetings">
+        <img src="assets/gallery-4.jpg" alt="Stakeholder Meeting">
+        <div class="gallery-overlay">
+          <h3>Stakeholder Meeting</h3>
+          <p>Government Collaboration</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-5.jpg" class="gallery-item" data-src="assets/gallery-5.jpg" data-sub-html="<h4>Entrepreneur Training</h4><p>Young entrepreneurs learning business skills</p>" data-category="workshops">
+        <img src="assets/gallery-5.jpg" alt="Entrepreneur Training">
+        <div class="gallery-overlay">
+          <h3>Entrepreneur Training</h3>
+          <p>Skill Development</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-6.jpg" class="gallery-item" data-src="assets/gallery-6.jpg" data-sub-html="<h4>Industry Tour</h4><p>Visiting local manufacturing facilities</p>" data-category="events">
+        <img src="assets/gallery-6.jpg" alt="Industry Tour">
+        <div class="gallery-overlay">
+          <h3>Industry Tour</h3>
+          <p>Manufacturing Facility</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-7.jpg" class="gallery-item" data-src="assets/gallery-7.jpg" data-sub-html="<h4>Networking Event</h4><p>Members connecting at our monthly mixer</p>" data-category="events">
+        <img src="assets/gallery-7.jpg" alt="Networking Event">
+        <div class="gallery-overlay">
+          <h3>Networking</h3>
+          <p>Member Mixer</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-8.jpg" class="gallery-item" data-src="assets/gallery-8.jpg" data-sub-html="<h4>Export Awards</h4><p>Recognizing top exporters in the region</p>" data-category="awards">
+        <img src="assets/gallery-8.jpg" alt="Export Awards">
+        <div class="gallery-overlay">
+          <h3>Export Awards</h3>
+          <p>2024 Winners</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-9.jpg" class="gallery-item" data-src="assets/gallery-9.jpg" data-sub-html="<h4>Policy Discussion</h4><p>Roundtable with business leaders</p>" data-category="meetings">
+        <img src="assets/gallery-9.jpg" alt="Policy Discussion">
+        <div class="gallery-overlay">
+          <h3>Policy Discussion</h3>
+          <p>Business Leaders</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-10.jpg" class="gallery-item" data-src="assets/gallery-10.jpg" data-sub-html="<h4>Digital Marketing Workshop</h4><p>Training session on online business tools</p>" data-category="workshops">
+        <img src="assets/gallery-10.jpg" alt="Digital Marketing Workshop">
+        <div class="gallery-overlay">
+          <h3>Digital Marketing</h3>
+          <p>Workshop Session</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-11.jpg" class="gallery-item" data-src="assets/gallery-11.jpg" data-sub-html="<h4>Annual General Meeting</h4><p>Members gathering for yearly review</p>" data-category="meetings">
+        <img src="assets/gallery-11.jpg" alt="Annual General Meeting">
+        <div class="gallery-overlay">
+          <h3>AGM 2024</h3>
+          <p>Yearly Review</p>
+        </div>
+      </a>
+      
+      <a href="assets/gallery-12.jpg" class="gallery-item" data-src="assets/gallery-12.jpg" data-sub-html="<h4>Startup Pitch Competition</h4><p>Emerging entrepreneurs presenting ideas</p>" data-category="events">
+        <img src="assets/gallery-12.jpg" alt="Startup Pitch Competition">
+        <div class="gallery-overlay">
+          <h3>Startup Pitch</h3>
+          <p>Competition Finals</p>
+        </div>
+      </a>
+    </div>
+    
+    <div class="gallery-load-more">
+      <button class="btn btn--ghost" id="loadMore">Load More</button>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <!-- Brand & About -->
+    <div class="footer__brand">
+      <img src="assets/logo-placeholder.png" alt="SCCI Logo" width="140" height="40"/>
+      <p>Driving growth across Sabaragamuwa Province.  
+      We empower businesses through advocacy, trade facilitation & innovation.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer__links-group">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer__contact">
+      <h4>Contact</h4>
+      <p>📞 +94 45 222 2600</p>
+      <p>✉ info@scci.lk</p>
+      <div class="footer__socials">
+        <a aria-label="Website" href="#">🌐</a>
+        <a aria-label="Facebook" href="#">📘</a>
+        <a aria-label="X" href="#">🐦</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="container footer__bottom">
+    <p>© 2025 Sabaragamuwa Chamber of Commerce and Industry. All Rights Reserved.</p>
+    <div class="footer__policies">
+      <a href="privacy.html" class="footer__policy">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightgallery JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/lightgallery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/plugins/thumbnail/lg-thumbnail.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/plugins/zoom/lg-zoom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/plugins/fullscreen/lg-fullscreen.min.js"></script>
+
+<script src="script.js"></script>
+<script>
+  // Initialize lightGallery
+  document.addEventListener('DOMContentLoaded', () => {
+    const gallery = lightGallery(document.getElementById('lightgallery'), {
+      selector: '.gallery-item',
+      download: false,
+      counter: false,
+      plugins: [lgZoom, lgThumbnail, lgFullscreen]
+    });
+    
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Update active button
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        const filter = button.dataset.filter;
+        
+        // Filter items
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // Load more functionality
+    const loadMoreBtn = document.getElementById('loadMore');
+    let visibleItems = 8;
+    
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        visibleItems += 4;
+        const items = document.querySelectorAll('.gallery-item');
+        
+        items.forEach((item, index) => {
+          if (index < visibleItems) {
+            item.style.display = 'block';
+          }
+        });
+        
+        if (visibleItems >= items.length) {
+          loadMoreBtn.style.display = 'none';
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>

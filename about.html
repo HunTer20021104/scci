@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>About Us | Sabaragamuwa Chamber of Commerce and Industry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+  .alt-bg {
+  background: var(--surface);
+}
+
+.card {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.center {
+  text-align: center;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+.checklist li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 10px;
+}
+.checklist li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+.accordion details {
+  margin-bottom: 10px;
+  background: var(--surface);
+  padding: 10px 15px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.accordion summary {
+  font-weight: bold;
+}
+
+</style>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <img src="assets/logo-placeholder.png" alt="SCCI Logo" width="140" height="40"/>
+    </a>
+    <nav class="nav" aria-label="Main Navigation">
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="events.html">Our Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="directory.html">Directory</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="page-hero" style="background: url('assets/hero-bg.jpg') center/cover no-repeat;">
+  <div class="container">
+    <h1>About Us</h1>
+    <p>Making business work worldwide, The power of productivity</p>
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="section alt-bg">
+  <div class="container two-col">
+    <div>
+      <p>Facilitating to SMEs corporation with government and corporate sector, SCCI is the lobbying / representing agency with Government Institutions for MSMEs such as public and private sector partners including District Secretariat, Provincial Council and Sabaragamuwa University, corporate members such as banks and other private sector companies, and donor agencies.</p>
+      <p>The SCCI was established in 1997 through the Ratnapura District Integrated Rural Development Program financed by the Royal Government of Netherlands.</p>
+    </div>
+    <div>
+      <p><strong>Helping you open windows of opportunity:</strong> The SCCI is the peak commercial and industrial organization in the Sabaragamuwa Province, Sri Lanka. The SCCI supports MSMEs to maximize their potential and make the province a more productive, globally competitive and economically developed place to live for all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Vision & Mission Cards -->
+<section class="section">
+  <div class="container grid cards-2">
+    <div class="card">
+      <h2>Vision</h2>
+      <p>To be the leading Chamber in supporting SMEs in Sri Lanka.</p>
+    </div>
+    <div class="card">
+      <h2>Mission</h2>
+      <p>Facilitate the promotion and development of the business community in agriculture, commerce and industrial sectors in the Sabaragamuwa Province by providing high quality business development services.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section class="section alt-bg">
+  <div class="container">
+    <h2 class="center">Our Service Achievements</h2>
+    <ul class="checklist">
+      <li>Assisted and promoted nearly 3000 new and existing business establishments.</li>
+      <li>Trained nearly 7000 entrepreneurs in entrepreneurship, management, and career guidance.</li>
+      <li>Organized trade delegations to Bangkok, India, Indonesia, China, Malaysia and Singapore attended by nearly 300 entrepreneurs.</li>
+      <li>Developed contacts with NISIET – Old India Chamber.</li>
+      <li>Organized annual trade promotion and New Technology Development exhibitions (ISURUMAGA) since 1999.</li>
+      <li>Established Entrepreneur Development Centre (EDC) and converted to the “Business Cell”.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Special Awards -->
+<section class="section">
+  <div class="container">
+    <h2 class="center">Special Achievements & Appreciations</h2>
+    <div class="grid cards-2">
+      <div class="card">
+        <p>🏆 Finalist for the 5th Local Chamber Awards (Big Chamber Category) from CACCI, Kathmandu 2012.</p>
+      </div>
+      <div class="card">
+        <p>🥈 1st Runner-Up, Best CSR Project at Chamber Competition 2008, FCCISL.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Membership Info -->
+<section class="section alt-bg">
+  <div class="container">
+    <h2 class="center">Become a Member</h2>
+    <div class="accordion">
+      <details>
+        <summary>How to be a Chamber Member</summary>
+        <ol>
+          <li>Submit your application with related documents</li>
+          <li>Review by membership development committee</li>
+          <li>Recommendation from Advisory Committee</li>
+          <li>Board Approval</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Qualifications for Membership</summary>
+        <p>Have a registered business with at least one year of operation within the province.</p>
+      </details>
+      <details>
+        <summary>Member Categories</summary>
+        <ul>
+          <li>Individual Membership</li>
+          <li>Women Membership</li>
+          <li>Association Membership</li>
+          <li>Corporate Membership</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Affiliations</summary>
+        <ul>
+          <li>Federation of Chambers of Commerce and Industry of Sri Lanka (FCCISL)</li>
+          <li>The Ceylon Chamber of Commerce (CCC)</li>
+          <li>National Chamber of Commerce of Sri Lanka (NCCSL)</li>
+          <li>Business for Peace Alliance (BPA)</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Representations</summary>
+        <ul>
+          <li>Tertiary and Vocational Education Commission (TVEC)</li>
+          <li>Ratnapura District Coordinating Committee (DCC)</li>
+          <li>Ratnapura Agriculture Development Committee</li>
+          <li>Ratnapura Municipality Sustainable Community Development Programme</li>
+          <li>Sabaragamuwa University of Sri Lanka (SUSL) – Council Member</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="assets/logo-placeholder.png" alt="SCCI Logo" width="140" height="40"/>
+      <p>Driving growth across Sabaragamuwa Province through advocacy, trade facilitation & innovation.</p>
+    </div>
+    <div class="footer__links-group">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer__contact">
+      <h4>Contact</h4>
+      <p>📞 +94 45 222 2600</p>
+      <p>✉ info@scci.lk</p>
+      <div class="footer__socials">
+        <a aria-label="Website" href="#">🌐</a>
+        <a aria-label="Facebook" href="#">📘</a>
+        <a aria-label="X" href="#">🐦</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© 2025 Sabaragamuwa Chamber of Commerce and Industry. All Rights Reserved.</p>
+    <a href="privacy.html" class="footer__policy">Privacy Policy</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
